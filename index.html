@@ -1527,17 +1527,15 @@ async function loadSalonConfig() {
             const container = document.getElementById('mastersHorizontalList');
             const filtered = mastersData.filter(m => (m.services || []).some(s => s.category === currentCategory));
             if (filtered.length === 0) { container.innerHTML = '<div class="text-xs text-slate-400 py-2">В этом зале пока нет назначенных мастеров.</div>'; return; }
-
             container.innerHTML = filtered.map(m => {
                 const isDayOff = m.scheduleByDate[selectedDateId]?.isDayOff;
                 const freeCount = WORK_HOURS.filter(h => !m.scheduleByDate[selectedDateId]?.busyHours.includes(h)).length;
                 const rating = m.avg_rating ? m.avg_rating.toFixed(1) : '5.0';
-                
                 return `
                     <div onclick="openMasterProfileModal('${m.id}')" class="shrink-0 w-44 bg-white rounded-2xl p-3 border border-slate-200 shadow-xs cursor-pointer hover:border-pink-300 hover:shadow-md transition">
                         <div class="flex items-center gap-2 mb-2.5">
-                            ${m.photo_url 
-                                ? `<img src="${m.photo_url}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-pink-200 shadow-sm" alt="${m.name}">` 
+                            ${m.photo_url
+                                ? `<img src="${m.photo_url}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-pink-200 shadow-sm" alt="${m.name}">`
                                 : `<div class="w-10 h-10 rounded-full bg-pink-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">${m.name[0]}</div>`
                             }
                             <div class="overflow-hidden">
@@ -1548,6 +1546,9 @@ async function loadSalonConfig() {
                         <div class="text-[10px] ${isDayOff ? 'text-rose-600 font-bold' : 'text-emerald-700 font-semibold'} bg-slate-50 px-2 py-1.5 rounded-lg text-center truncate">
                             ${isDayOff ? '⛔ Выходной' : `Свободно: ${freeCount} ч.`}
                         </div>
+                        <button type="button" onclick="event.stopPropagation(); openMasterBotChat('${m.id}')" class="mt-2 w-full py-1.5 px-2 rounded-lg text-[10px] font-bold bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-100 transition flex items-center justify-center gap-1">
+                            <i class="fa-regular fa-comment-dots"></i><span>Написать мастеру</span>
+                        </button>
                     </div>
                 `;
             }).join('');
