@@ -43,6 +43,8 @@ const pilotStyle=document.createElement('style');pilotStyle.textContent="\n     
                 if(body?.p_salon_id==='amster') return send();
             }
             if(method==='POST' && u.pathname==='/rest/v1/rpc/is_salon_admin') return send();
+            if(method==='POST' && u.pathname==='/rest/v1/rpc/straz_fast_mode_v1') return send();
+            if(method==='POST' && u.pathname==='/rest/v1/rpc/straz_set_fast_mode_v1' && currentRole==='admin' && isCurrentUserSuperadmin){const data=await req.clone().json().catch(()=>null);if(data&&Object.keys(data).length===1&&typeof data.p_enabled==='boolean')return send();}
             return deny();
         }
         if (window.supabase) { sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:categoryTestFetch}}); }
@@ -1324,6 +1326,7 @@ async function loadSalonConfig() {
                 return;
             }
 
+            await renderFastModeAdmin(listEl);
             const salons = data || [];
             if (countEl) countEl.textContent = salons.length;
             if (salons.length === 0) {
@@ -1381,6 +1384,37 @@ async function loadSalonConfig() {
                     </div>
                 `;
             }).join('');
+        }
+
+        async function renderFastModeAdmin(listEl) {
+            if (!isCurrentUserSuperadmin || currentRole!=='admin') return;
+            let panel=document.getElementById('strazFastModePanel');
+            if (!panel) {
+                panel=document.createElement('div'); panel.id='strazFastModePanel';
+                panel.className='bg-slate-900 border border-slate-700 rounded-xl p-3 mb-3 space-y-2 text-white';
+                panel.innerHTML='<div class="font-bold text-sm">Быстрая загрузка · все салоны</div><div class="text-xs text-slate-300">Управляет пилотными страницами. Отключение не останавливает запись и обновление каталогов.</div><button type="button" class="w-full rounded-lg bg-slate-700 p-2 text-sm font-bold" disabled>Загрузка настройки…</button><div class="text-xs text-slate-300" role="status"></div>';
+                listEl.before(panel);
+            }
+            const btn=panel.querySelector('button'),status=panel.querySelector('[role=status]');
+            btn.disabled=true;btn.onclick=null;
+            function display(enabled){
+                btn.textContent=enabled?'Быстрая загрузка включена — отключить':'Стандартный режим — включить быструю загрузку';
+                btn.className='w-full rounded-lg p-2 text-sm font-bold '+(enabled?'bg-emerald-700':'bg-slate-700');
+                btn.disabled=false;
+                btn.onclick=async()=>{
+                    if(!isCurrentUserSuperadmin||currentRole!=='admin'||!confirm((enabled?'Отключить':'Включить')+' быструю загрузку для всех салонов?'))return;
+                    btn.disabled=true;status.textContent='Сохранение…';
+                    try{
+                        const r=await sbClient.rpc('straz_set_fast_mode_v1',{p_enabled:!enabled});
+                        if(r.error||r.data!==!enabled)throw Error('Изменение не подтверждено');
+                        if(!isCurrentUserSuperadmin||currentRole!=='admin')return;
+                        status.textContent='Режим сохранён. Витрины обновятся автоматически; для старого кеша возможна задержка.';
+                        display(r.data);
+                    }catch(e){status.textContent='Не удалось подтвердить режим. Откройте раздел заново.';btn.disabled=true;}
+                };
+            }
+            try{const r=await sbClient.rpc('straz_fast_mode_v1');if(r.error||typeof r.data!=='boolean')throw Error();if(!isCurrentUserSuperadmin||currentRole!=='admin')return;status.textContent='';display(r.data);}
+            catch{status.textContent='Не удалось получить режим. Откройте раздел повторно.';btn.disabled=true;}
         }
 
         async function createSalonFromSuperadmin() {
