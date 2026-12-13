@@ -1375,6 +1375,14 @@ async function loadSalonConfig() {
                 panel.innerHTML='<div class="font-bold text-sm">Быстрая загрузка · все салоны</div><div class="text-xs text-slate-300">Управляет быстрой загрузкой приложения. Отключение не останавливает запись и обновление каталогов.</div><button type="button" class="w-full rounded-lg bg-slate-700 p-2 text-sm font-bold" disabled>Загрузка настройки…</button><div class="text-xs text-slate-300" role="status"></div>';
                 listEl.before(panel);
             }
+            let legacyLink=panel.querySelector('[data-legacy-link]');
+            if(!legacyLink){
+                legacyLink=document.createElement('a');legacyLink.dataset.legacyLink='1';
+                legacyLink.className='block text-center text-xs text-slate-300 underline py-2';
+                legacyLink.textContent='Открыть резервную версию текущего салона';
+                panel.append(legacyLink);
+            }
+            legacyLink.href='index-legacy.html?salon='+encodeURIComponent(currentSalonId);
             const btn=panel.querySelector('button'),status=panel.querySelector('[role=status]');
             btn.disabled=true;btn.onclick=null;
             function display(enabled){
