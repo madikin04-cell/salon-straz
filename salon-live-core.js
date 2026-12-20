@@ -452,9 +452,19 @@ async function loadSalonConfig() {
             document.getElementById('photoUploadSpinner').classList.remove('hidden');
 
             try {
-                const fileExt = file.name.split('.').pop();
-                const fileName = `master_${currentMasterId}_${Date.now()}.${fileExt}`;
-                const { data: uploadData, error: uploadError } = await sbClient.storage.from('avatars').upload(fileName, file, { cacheControl: '3600', upsert: false });
+                if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size < 1 || file.size > 10 * 1024 * 1024) {
+                    alert('Выберите JPG, PNG или WebP размером до 10 МБ.');
+                    return;
+                }
+                const { data: permission, error: permissionError } = await sbClient.functions.invoke('master-avatar-upload', {
+                    body: { login: currentMasterUser.login, password: currentMasterUser.password, salonId: currentSalonId, type: file.type, size: file.size }
+                });
+                if (permissionError || !permission || typeof permission.path !== 'string' || typeof permission.token !== 'string') {
+                    throw new Error('Сервер не выдал разрешение на загрузку.');
+                }
+                if (!permission.path.startsWith('master_' + currentMasterId + '_')) throw new Error('Неверное разрешение.');
+                const fileName = permission.path;
+                const { error: uploadError } = await sbClient.storage.from('avatars').uploadToSignedUrl(fileName, permission.token, file, { cacheControl: '3600', contentType: file.type });
                 if (uploadError) throw uploadError;
                 const { data: publicUrlData } = sbClient.storage.from('avatars').getPublicUrl(fileName);
                 const photoUrl = publicUrlData.publicUrl;
@@ -474,7 +484,7 @@ async function loadSalonConfig() {
 
             } catch (error) {
                 console.error('Ошибка при загрузке фото:', error);
-                alert('Не удалось загрузить фото. Убедитесь, что настроили политики в Supabase.');
+                alert('Не удалось загрузить фото. Повторите вход в кабинет мастера и попробуйте ещё раз.');
             } finally {
                 document.getElementById('photoUploadSpinner').classList.add('hidden');
                 event.target.value = '';
