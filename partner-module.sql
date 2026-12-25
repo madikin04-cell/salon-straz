@@ -83,6 +83,9 @@ create policy partner_events_admin_read on public.partner_events for select to a
 create function partner_private.validate_referral() returns trigger
 language plpgsql security invoker set search_path = '' as $$
 begin
+  if (select auth.uid()) is null or not (select public.is_superadmin()) then
+    raise exception 'Партнёрский учёт доступен только суперадминистратору' using errcode='42501';
+  end if;
   if tg_op='INSERT' then
     if new.status <> 'trial' or not exists (
       select 1 from public.salons s cross join public.partner_accounts p
