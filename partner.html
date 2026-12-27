@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой визит — партнёры</title>
+<meta name="color-scheme" content="light">
+<style>
+:root{--ink:#30251f;--muted:#75675e;--accent:#9e4e15;--paper:#fbf8f3;--line:#eadfd4;--green:#14745a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}
+header{background:#251d19;color:#fff;padding:16px 0}.wrap{max-width:1000px;margin:auto;padding:0 20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:19px;letter-spacing:.045em;white-space:nowrap}.brand span{color:#f3be8c}nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}nav a:hover{text-decoration:underline}nav button{padding:7px 12px}
+main{padding-top:32px!important;padding-bottom:48px!important}.hero{max-width:740px;margin-bottom:24px}h1{font-size:clamp(28px,5vw,43px);line-height:1.13;margin:0 0 12px;letter-spacing:-.03em}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0}.muted{color:var(--muted)}p{margin:8px 0}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 30px #49301509;margin:0 0 16px}.login{max-width:460px;margin:0 auto}
+.form{display:grid;gap:12px}.field{display:grid;gap:5px;font-size:13px;font-weight:650}input,select{border:1px solid #dcd0c6;background:white;padding:11px 12px;border-radius:10px;width:100%;min-width:0;color:var(--ink)}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #ac5a20;outline-offset:2px}
+.btn,button{display:inline-flex;justify-content:center;align-items:center;gap:7px;background:var(--accent);border:1px solid var(--accent);border-radius:11px;color:#fff;cursor:pointer;font-weight:700;padding:11px 16px;text-align:center;min-height:44px}.secondary{background:white;color:var(--ink);border-color:#d9cec4}.danger{background:white;color:#9e2f27;border-color:#e5c4bf}button:disabled{opacity:.55;cursor:wait}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.metric{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;min-width:0}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:clamp(21px,4vw,32px);line-height:1.2;margin:8px 0 2px}.metric.highlight{background:#245c4e;border-color:#245c4e;color:white}.metric.highlight small{color:#daeee6}.share{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.share input{font-size:14px}.list{display:grid;gap:8px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}.item .id{overflow-wrap:anywhere;font-weight:700}.tag{border-radius:30px;background:#f4ede7;padding:4px 9px;font-size:12px;color:#6b4d38;white-space:nowrap}.tag.earned,.tag.paid{background:#e5f4ed;color:var(--green)}.tag.cancelled{background:#f8eae8;color:#8f352f}.caption{font-size:13px;color:var(--muted)}.error{color:#922b25;background:#fff0ee;border:1px solid #e8c1be;padding:11px 12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:#20674e;background:#e8f5ef;border:1px solid #bcdfcf;padding:11px 12px;border-radius:10px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mono{font-variant-numeric:tabular-nums;letter-spacing:.06em;font-weight:800}.offer{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.price{font-size:34px;font-weight:850;line-height:1.2;color:var(--accent)}ol{padding-left:22px}.form-hint{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}.admin-note{border-left:3px solid #ab6b39;padding:7px 12px;background:#f9f2ea}.details{font-size:13px}.ref-msg{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f2eb;padding:12px;border-radius:9px}
+@media(max-width:650px){.wrap{padding:0 14px}.columns{grid-template-columns:1fr;gap:0}.card{padding:16px;border-radius:16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric.highlight{grid-column:span 2}.offer{gap:8px}.share{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:16px}nav{justify-content:flex-end}.btn,button{padding:10px 12px}.price{font-size:27px}}
+</style></head>
+<body><header><div class="wrap top"><a class="brand" href="promo.html">МОЙ <span>ВИЗИТ</span></a><nav><a href="promo.html">О программе</a><button type="button" class="secondary" id="logout" hidden>Выйти</button></nav></div></header>
+<main class="wrap">
+<p id="notice" role="status" hidden></p>
+<section id="offer" hidden>
+<div class="hero"><h1>Ваш салон — в телефоне клиента</h1><p class="muted">Онлайн-запись в MAX и браузере. Первый месяц бесплатно.</p></div>
+<div class="offer"><div class="card"><h3>Частный мастер</h3><div class="price">300 ₽</div><div class="caption">в месяц после теста</div></div><div class="card"><h3>Салон красоты</h3><div class="price">600 ₽</div><div class="caption">в месяц после теста</div></div></div>
+<div class="card"><h2>Подключиться по рекомендации</h2><p>Передайте нам этот код в MAX, чтобы учесть рекомендацию.</p><div class="row"><strong class="mono" id="offerCode"></strong><button type="button" id="copyMessage">Скопировать сообщение</button></div><p class="ref-msg" id="messageText"></p><div class="row"><a class="btn" href="https://max.ru/u/f9LHodD0cOLH3iA9NYZf75fQOlFEHJvmtbGe9Hse6yXnjx0DREd3ckBtwHg" target="_blank" rel="noopener">Открыть MAX и отправить</a><a class="btn secondary" href="https://max.ru/se14886317_bot" target="_blank" rel="noopener">Посмотреть демо</a></div><p class="caption">Сообщение нужно отправить самостоятельно. Код проверит администратор при подключении.</p></div>
+<p class="caption"><a href="partner.html">Вход для партнёров</a></p>
+</section>
+<section id="login">
+<div class="hero"><h1>Кабинет партнёра</h1><p class="muted">Рекомендуйте «Мой визит» и получайте первую оплату привлечённого мастера или салона.</p></div>
+<div class="card login"><h2>Вход в систему</h2><form id="loginForm" class="form"><label class="field">Email<input id="email" type="email" required autocomplete="username"></label><label class="field">Пароль<input id="password" type="password" required autocomplete="current-password"></label><button type="submit" id="loginButton">Войти</button></form><p class="caption">Нет аккаунта? <a href="promo.html#final-cta">Напишите нам</a> для подключения.</p><p class="caption">Администратор создаёт доступ. Сессия не сохраняется после закрытия или обновления страницы.</p></div>
+</section>
+<section id="partner" hidden>
+<div class="hero"><h1 id="greeting">Кабинет партнёра</h1><p class="muted">Начисления появляются после подтверждения первой оплаты.</p></div>
+<div class="metrics"><div class="metric highlight"><small>К выплате</small><strong id="earned">0 ₽</strong></div><div class="metric"><small>Выплачено</small><strong id="paid">0 ₽</strong></div><div class="metric"><small>На пробном периоде</small><strong id="trial">0</strong></div></div>
+<div class="card" id="shareCard"><h2>Ваша реферальная ссылка</h2><p class="caption">Отправьте её знакомым мастерам и владельцам салонов. При подключении они передадут ваш код.</p><div class="share"><input id="shareLink" readonly aria-label="Реферальная ссылка"><button id="copyLink" type="button">Скопировать</button></div><p class="caption" id="shareCode"></p></div>
+<div class="card"><div class="row between"><h2>Ваши подключения</h2><button class="secondary" id="refreshPartner" type="button">Обновить</button></div><div id="partnerRows" class="list"></div></div>
+</section>
+<section id="admin" hidden>
+<div class="hero"><h1>Управление партнёрами</h1><p class="muted">Привязывайте новых получателей, салоны и подтверждённые операции.</p></div>
+<div class="columns">
+<div class="card"><h2>Новый партнёр</h2><form id="accountForm" class="form"><label class="field">Имя партнёра<input id="displayName" required maxlength="100"></label><label class="field">UUID пользователя Supabase Auth<input id="userId" required pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label><button type="submit">Подключить партнёра</button><div class="form-hint">Сначала создайте пользователя в Authentication → Users, затем вставьте его UUID. Не используйте учётную запись администратора для обычного партнёра.</div></form></div>
+<div class="card"><h2>Новое подключение</h2><form id="referralForm" class="form"><label class="field">Партнёр<select id="partnerSelect" required></select></label><label class="field">Салон<select id="salonSelect" required></select></label><label class="field">Тариф<select id="plan"><option value="master">Мастер — 300 ₽</option><option value="salon">Салон — 600 ₽</option></select></label><button type="submit">Начать учёт теста</button><div class="form-hint">Выберите партнёра, затем новый салон, созданный после подключения партнёра. Старые подписки не учитываем.</div></form></div>
+</div>
+<div class="card"><div class="row between"><h2>Партнёры</h2><button class="secondary" id="refreshAdmin" type="button">Обновить</button></div><div class="list" id="accountRows"></div></div>
+<div class="card"><h2>Подключения и выплаты</h2><p class="admin-note caption">Подтвердите оплату только после фактического получения полной первой подписки. Выплату отмечайте только после реального перевода. Вводите уникальные внутренние номера операций без банковских или личных данных.</p><div class="list" id="adminRows"></div></div>
+<div class="card"><h2>Журнал статусов</h2><div class="list" id="eventRows"></div></div>
+</section>
+</main><footer>Мой визит • Партнёрская программа</footer>
+<script>
+'use strict';
+const API='https://doxrfdkeojwxvnzlfwob.supabase.co';
+const KEY='sb_publishable_cB8FJkvjVsbAg6Sg10h0uQ_ql-5aiJM';
+const $=id=>document.getElementById(id);
+let session=null, isAdmin=false, accounts=[], referrals=[], salons=[], events=[];
+const statuses={trial:'Тестовый период',earned:'Начислено',paid:'Выплачено',cancelled:'Отменено'};
+const fmt=n=>Number(n||0).toLocaleString('ru-RU')+' ₽';
+const date=s=>s?new Date(s).toLocaleDateString('ru-RU'):'—';
+const txt=(tag,content,cls)=>{const el=document.createElement(tag);el.textContent=String(content);if(cls)el.className=cls;return el};
+const action=(title,fn,cls='secondary')=>{const el=txt('button',title,cls);el.type='button';el.addEventListener('click',()=>busy(el,fn));return el};
+const setView=id=>['offer','login','partner','admin'].forEach(x=>$(x).hidden=x!==id);
+const notice=(message,ok=false)=>{const el=$('notice');el.hidden=!message;el.textContent=message||'';el.className=ok?'ok':'error'};
+function errorMsg(e){return e&&e.message?e.message:'Не удалось выполнить запрос'}
+async function busy(el,fn){el.disabled=true;notice('');try{await fn()}catch(e){notice(errorMsg(e));}finally{el.disabled=false}}
+async function req(path,option={}){
+  const headers={'apikey':KEY,'Content-Type':'application/json',...(session?{'Authorization':'Bearer '+session.access_token}:{}),...(option.headers||{})};
+  const res=await fetch(API+path,{method:option.method||'GET',headers,body:option.body===undefined?undefined:JSON.stringify(option.body)});
+  let payload;const data=await res.text();try{payload=data?JSON.parse(data):null}catch{payload=null}
+  if(!res.ok){
+    if(res.status===401&&session){session=null;clearData();setView('login');$('logout').hidden=true;throw new Error('Сессия истекла. Войдите снова.')}
+    if(payload&&payload.code==='23505')throw new Error('Этот салон, партнёр или номер операции уже зарегистрирован.');
+    if(payload&&payload.code==='42501')throw new Error('Недостаточно прав для этой операции.');
+    if(payload&&['42P01','PGRST205'].includes(payload.code))throw new Error('Модуль ещё не установлен в Supabase.');
+    if(path.startsWith('/auth/'))throw new Error('Не удалось войти. Проверьте email и пароль.');
+    throw new Error(payload?.message||('Ошибка сервера '+res.status));
+  }
+  return payload;
+}
+function rest(table,query='',option={}){return req('/rest/v1/'+table+(query?'?'+query:''),option)}
+async function copy(value){
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return}
+  const ta=document.createElement('textarea');ta.value=value;document.body.append(ta);ta.select();
+  const success=document.execCommand('copy');ta.remove();if(!success)throw new Error('Не удалось скопировать. Выделите текст вручную.');
+}
+async function loadPartner(){
+  const mine=await rest('partner_accounts','select=user_id,code,display_name,active&user_id=eq.'+encodeURIComponent(session.user.id));
+  if(!mine.length){throw new Error('У этой учётной записи нет партнёрского доступа. Обратитесь к администратору.')}
+  const p=mine[0];
+  const rows=await rest('partner_referrals','select=id,salon_id,plan,reward_rub,status,trial_started_at,first_payment_at,payout_at,cancel_reason&order=trial_started_at.desc&partner_id=eq.'+encodeURIComponent(p.user_id));
+  $('greeting').textContent=p.display_name+', ваш кабинет';
+  $('earned').textContent=fmt(rows.filter(r=>r.status==='earned').reduce((n,r)=>n+Number(r.reward_rub),0));
+  $('paid').textContent=fmt(rows.filter(r=>r.status==='paid').reduce((n,r)=>n+Number(r.reward_rub),0));
+  $('trial').textContent=String(rows.filter(r=>r.status==='trial').length);
+  $('shareCard').hidden=!p.active;
+  const url=new URL('partner.html',location.href);url.search='';url.searchParams.set('ref',p.code);
+  $('shareLink').value=url.href;$('shareCode').textContent='Код: '+p.code;
+  $('partnerRows').replaceChildren(...(rows.length?rows.map(r=>referralCard(r,false)): [txt('p','Пока нет подключений. Поделитесь ссылкой с коллегами.','muted')]));
+  setView('partner');if(!p.active)notice('Партнёрский аккаунт приостановлен. Старые начисления остаются видимыми.');
+}
+function referralCard(r,admin){
+  const item=txt('div','','item'), head=txt('div','','row between');
+  const label=txt('div','','id');label.append(txt('span',r.salon_id),txt('div',(r.plan==='master'?'Частный мастер':'Салон')+' · '+fmt(r.reward_rub),'caption'));
+  head.append(label,txt('span',statuses[r.status]||r.status,'tag '+r.status));item.append(head);
+  item.append(txt('div','Тест с '+date(r.trial_started_at)+(r.first_payment_at?' · Оплата '+date(r.first_payment_at):'')+(r.payout_at?' · Выплата '+date(r.payout_at):''),'caption'));
+  if(r.cancel_reason)item.append(txt('div','Отмена: '+r.cancel_reason,'caption'));
+  if(admin){
+    const p=accounts.find(a=>a.user_id===r.partner_id);
+    item.append(txt('div','Партнёр: '+(p?p.display_name+' · '+p.code:r.partner_id),'caption'));
+    if(r.first_payment_ref)item.append(txt('div','Оплата № '+r.first_payment_ref,'caption'));
+    if(r.payout_ref)item.append(txt('div','Выплата № '+r.payout_ref,'caption'));
+    const controls=txt('div','','row');
+    if(r.status==='trial')controls.append(action('Подтвердить оплату',async()=>{
+      if(!confirm('Первая подписка '+fmt(r.reward_rub)+' фактически получена от '+r.salon_id+'?'))return;
+      const ref=prompt('Уникальный внутренний номер оплаты (без личных данных):');if(!ref?.trim())return;
+      await updateReferral(r,{status:'earned',first_payment_ref:ref.trim()});}));
+    if(r.status==='earned')controls.append(action('Отметить выплату',async()=>{
+      if(!confirm('Вознаграждение '+fmt(r.reward_rub)+' фактически переведено партнёру?'))return;
+      const ref=prompt('Уникальный внутренний номер выплаты (без личных данных):');if(!ref?.trim())return;
+      await updateReferral(r,{status:'paid',payout_ref:ref.trim()});}));
+    if(['trial','earned'].includes(r.status))controls.append(action('Отменить',async()=>{
+      const reason=prompt('Причина отмены (без личных данных):');if(!reason?.trim())return;
+      if(!confirm('Отменить начисление по '+r.salon_id+'?'))return;
+      await updateReferral(r,{status:'cancelled',cancel_reason:reason.trim()});},'danger'));
+    item.append(controls);
+  }return item;
+}
+async function updateReferral(r,body){
+  const changed=await rest('partner_referrals','id=eq.'+encodeURIComponent(r.id)+'&status=eq.'+encodeURIComponent(r.status),{method:'PATCH',headers:{Prefer:'return=representation'},body});
+  if(changed.length!==1)throw new Error('Статус уже изменился. Обновите список.');
+  await loadAdmin();notice('Статус сохранён.',true);
+}
+function options(el,items,placeholder){el.replaceChildren();let empty=new Option(placeholder,'');empty.disabled=true;empty.selected=true;el.add(empty);items.forEach(([v,l])=>el.add(new Option(l,v)))}
+function updateSalons(){
+  const p=accounts.find(a=>a.user_id=== $('partnerSelect').value && a.active);
+  options($('salonSelect'),p?salons.filter(s=>s.created_at && p.created_at && new Date(s.created_at)>=new Date(p.created_at)&&!referrals.some(r=>r.salon_id===s.id)).map(s=>[s.id,s.name+' ('+s.id+')']):[],'Выберите новый салон');
+}
+$('partnerSelect').addEventListener('change',updateSalons);
+async function loadAdmin(){
+  [accounts,referrals,salons,events]=await Promise.all([
+    rest('partner_accounts','select=*&order=created_at.desc'),
+    rest('partner_referrals','select=*&order=trial_started_at.desc'),
+    rest('salons','select=id,name,is_active,created_at&is_active=eq.true&order=name.asc'),
+    rest('partner_events','select=*&order=created_at.desc&limit=100')
+  ]);
+  options($('partnerSelect'),accounts.filter(a=>a.active).map(a=>[a.user_id,a.display_name+' · '+a.code]),'Выберите партнёра');
+  updateSalons();
+  $('accountRows').replaceChildren(...(accounts.length?accounts.map(a=>{
+    const item=txt('div','','item'),top=txt('div','','row between');
+    top.append(txt('strong',a.display_name),txt('span',a.active?'Активен':'Приостановлен','tag'));
+    item.append(top,txt('div','Код '+a.code,'mono'),txt('div','Подключений: '+referrals.filter(r=>r.partner_id===a.user_id).length,'caption'));
+    item.append(action(a.active?'Приостановить':'Активировать',async()=>{
+      if(!confirm((a.active?'Приостановить ':'Активировать ')+a.display_name+'?'))return;
+      const changed=await rest('partner_accounts','user_id=eq.'+encodeURIComponent(a.user_id),{method:'PATCH',headers:{Prefer:'return=representation'},body:{active:!a.active}});
+      if(changed.length!==1)throw new Error('Не удалось изменить партнёра.');
+      await loadAdmin();notice('Сохранено.',true);
+    }));return item;
+  }):[txt('p','Нет партнёров.','muted')]));
+  $('adminRows').replaceChildren(...(referrals.length?referrals.map(r=>referralCard(r,true)):[txt('p','Нет подключений.','muted')]));
+  $('eventRows').replaceChildren(...(events.length?events.map(e=>{
+    const r=referrals.find(x=>x.id===e.referral_id);
+    return txt('div',date(e.created_at)+' · '+(r?.salon_id||e.referral_id)+' · '+(e.old_status?statuses[e.old_status]+' → ':'')+statuses[e.new_status],'item details');
+  }):[txt('p','Журнал пока пуст.','muted')]));
+  setView('admin');
+}
+function clearData(){
+  accounts=[];referrals=[];salons=[];events=[];isAdmin=false;
+  for(const id of ['accountRows','adminRows','eventRows','partnerRows','partnerSelect','salonSelect'])$(id).replaceChildren();
+  $('shareLink').value='';$('shareCode').textContent='';$('greeting').textContent='Кабинет партнёра';
+  $('earned').textContent='0 ₽';$('paid').textContent='0 ₽';$('trial').textContent='0';
+}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();busy($('loginButton'),async()=>{
+  session=null;clearData();
+  const email=$('email').value.trim(),password=$('password').value;$('password').value='';
+  const data=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
+  if(!data?.access_token||!data?.user?.id)throw new Error('Сервер не вернул сессию.');
+  session=data;
+  try{
+    isAdmin=await req('/rest/v1/rpc/is_superadmin',{method:'POST',body:{}})===true;
+    if(isAdmin)await loadAdmin();else await loadPartner();
+    $('logout').hidden=false;
+  }catch(e){session=null;clearData();throw e}
+})});
+$('logout').addEventListener('click',()=>busy($('logout'),async()=>{
+  try{if(session)await req('/auth/v1/logout',{method:'POST'});}finally{
+    session=null;clearData();$('email').value='';$('password').value='';$('logout').hidden=true;setView('login');}
+}));
+$('refreshPartner').addEventListener('click',()=>busy($('refreshPartner'),loadPartner));
+$('refreshAdmin').addEventListener('click',()=>busy($('refreshAdmin'),loadAdmin));
+$('copyLink').addEventListener('click',()=>busy($('copyLink'),async()=>{await copy($('shareLink').value);notice('Ссылка скопирована.',true)}));
+$('accountForm').addEventListener('submit',e=>{e.preventDefault();const button=e.target.querySelector('button');busy(button,async()=>{
+  const uid=$('userId').value.trim();if(uid===session.user.id)throw new Error('Используйте отдельную учётную запись партнёра.');
+  await rest('partner_accounts','',{method:'POST',body:{user_id:uid,display_name:$('displayName').value.trim()}});
+  e.target.reset();await loadAdmin();notice('Партнёр подключён.',true);
+})});
+$('referralForm').addEventListener('submit',e=>{e.preventDefault();const button=e.target.querySelector('button');busy(button,async()=>{
+  const body={partner_id:$('partnerSelect').value,salon_id:$('salonSelect').value,plan:$('plan').value};
+  if(!body.partner_id||!body.salon_id)throw new Error('Выберите партнёра и салон.');
+  if(!confirm('Привязать новый салон '+body.salon_id+' к партнёру? Повторная привязка будет запрещена.'))return;
+  await rest('partner_referrals','',{method:'POST',body});
+  e.target.reset();await loadAdmin();notice('Подключение зарегистрировано.',true);
+})});
+const code=new URLSearchParams(location.search).get('ref');
+if(code!==null){
+  if(/^[A-Fa-f0-9]{12}$/.test(code)){
+    const c=code.toUpperCase();$('offerCode').textContent=c;
+    const message='Здравствуйте! Хочу попробовать онлайн-запись «Мой визит» бесплатно на 1 месяц. Код рекомендации: '+c;
+    $('messageText').textContent=message;
+    $('copyMessage').addEventListener('click',()=>busy($('copyMessage'),async()=>{await copy(message);notice('Сообщение скопировано. Вставьте его в чате MAX.',true)}));
+    setView('offer');
+  }else{notice('Некорректный код рекомендации. Попросите партнёра передать актуальную ссылку.');setView('login')}
+}
+</script></body></html>
